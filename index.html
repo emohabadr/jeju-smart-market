@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>سوق جيجو الخاص | دخول مشفّر</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0073e9" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="سوق جيجو" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <style id="vault-lock-styles">
+    * { box-sizing: border-box; }
+    body.vault-locked {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: radial-gradient(circle at top right, #1e3a8a, #0f172a 65%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-card {
+      width: min(410px, 100%);
+      background: rgba(255, 255, 255, 0.98);
+      color: #0f172a;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .lock-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 115, 233, 0.25);
+    }
+    .lock-icon img { width: 100%; height: 100%; display: block; }
+    .lock-card h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+    .lock-card p {
+      margin: 6px 0 18px;
+      font-size: 0.86rem;
+      color: #64748b;
+    }
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .pass-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .pass-wrap input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px 0 46px;
+      border: 2px solid #cbd5e1;
+      border-radius: 13px;
+      font-size: 1rem;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      text-align: center;
+      direction: ltr;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .pass-wrap input:focus {
+      outline: none;
+      border-color: #0073e9;
+      box-shadow: 0 0 0 4px rgba(0, 115, 233, 0.15);
+    }
+    .eye-btn {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: #64748b;
+    }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .unlock-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0073e9, #0058c2);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 115, 233, 0.3);
+      transition: transform 0.15s;
+    }
+    .unlock-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+    .lock-error {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: none;
+    }
+    .lock-status {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #0073e9;
+      font-weight: 700;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body class="vault-locked">
+  <div class="lock-card" id="vaultLockCard">
+    <div class="lock-icon"><img src="assets/icon-192.png" alt="Jeju Market" /></div>
+    <div class="lock-badge">🔐 تشفير خاص AES-256 · للعائلة فقط</div>
+    <h1>سوق جيجو الذكي</h1>
+    <p>أدخل كلمة السر العائلية لفتح التطبيق وبيانات المتاجر المحمية</p>
+
+    <form id="vaultForm">
+      <div class="pass-wrap">
+        <input type="password" id="vaultPassInput" placeholder="أدخل كلمة السر..." autocomplete="current-password" required />
+        <button type="button" class="eye-btn" id="toggleEyeBtn" aria-label="إظهار أو إخفاء كلمة السر">👁️</button>
+      </div>
+      <label class="remember-row">
+        <input type="checkbox" id="rememberDeviceChk" checked />
+        <span>تذكرني على هذا الجهاز (دخول تلقائي لاحقاً)</span>
+      </label>
+      <button type="submit" class="unlock-btn" id="unlockBtn">🔓 فتح التطبيق</button>
+    </form>
+
+    <div class="lock-status" id="vaultStatus"></div>
+    <div class="lock-error" id="vaultError"></div>
+  </div>
+
+  <script>
+    const VAULT_PASS_KEY = 'jeju_private_vault_pass_v1';
+
+    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    if (window.Telegram && window.Telegram.WebApp) {
+      try { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); } catch (_) {}
+    }
+
+    window.lockPrivateVault = function () {
+      localStorage.removeItem(VAULT_PASS_KEY);
+      window.location.reload();
+    };
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    async function decryptVault(passphrase) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('المتصفح يتطلب فتح التطبيق عبر رابط HTTPS آمن لتفعيل التشفير.');
+      }
+
+      const res = await fetch('./vault.enc.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('تعذر تحميل ملف البيانات المشفّرة.');
+      const vault = await res.json();
+
+      const salt = b64ToBytes(vault.salt);
+      const iv = b64ToBytes(vault.iv);
+      const hmac = b64ToBytes(vault.hmac);
+      const cipher = b64ToBytes(vault.ciphertext);
+
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        'raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveBits']
+      );
+
+      const derivedBits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt, iterations: vault.iterations || 150000, hash: 'SHA-256' },
+        baseKey,
+        512
+      );
+      const derived = new Uint8Array(derivedBits);
+      const encKeyBytes = derived.slice(0, 32);
+      const macKeyBytes = derived.slice(32, 64);
+
+      // Verify HMAC-SHA256 over (iv || cipher) BEFORE decrypting
+      const ivAndCipher = new Uint8Array(iv.length + cipher.length);
+      ivAndCipher.set(iv, 0);
+      ivAndCipher.set(cipher, iv.length);
+
+      const macKey = await crypto.subtle.importKey(
+        'raw', macKeyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']
+      );
+      const valid = await crypto.subtle.verify('HMAC', macKey, hmac, ivAndCipher);
+      if (!valid) {
+        throw new Error('كلمة السر غير صحيحة — يرجى المحاولة مرة أخرى.');
+      }
+
+      const aesKey = await crypto.subtle.importKey(
+        'raw', encKeyBytes, { name: 'AES-CBC' }, false, ['decrypt']
+      );
+      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-CBC', iv }, aesKey, cipher);
+      const plainText = new TextDecoder().decode(plainBuf);
+      return JSON.parse(plainText);
+    }
+
+    function mountDecryptedApp(payload) {
+      // Remove lock styles & mount real app CSS
+      const lockStyle = document.getElementById('vault-lock-styles');
+      if (lockStyle) lockStyle.remove();
+
+      const appStyle = document.createElement('style');
+      appStyle.textContent = payload.css;
+      document.head.appendChild(appStyle);
+
+      document.title = 'سوق جيجو الذكي | Jeju Smart Market';
+      document.body.className = '';
+      document.body.innerHTML = payload.bodyHtml;
+
+      // Execute decrypted application logic
+      const script = document.createElement('script');
+      script.textContent = payload.js;
+      document.body.appendChild(script);
+    }
+
+    async function tryUnlock(pass, saveToDevice) {
+      const btn = document.getElementById('unlockBtn');
+      const errEl = document.getElementById('vaultError');
+      const statusEl = document.getElementById('vaultStatus');
+      errEl.style.display = 'none';
+      btn.disabled = true;
+      statusEl.textContent = '🔐 جاري فك التشفير بأمان...';
+
+      try {
+        const payload = await decryptVault(pass);
+        if (saveToDevice) {
+          localStorage.setItem(VAULT_PASS_KEY, pass);
+        } else {
+          localStorage.removeItem(VAULT_PASS_KEY);
+        }
+        mountDecryptedApp(payload);
+      } catch (err) {
+        statusEl.textContent = '';
+        errEl.textContent = '❌ ' + (err.message || 'فشل فتح التطبيق');
+        errEl.style.display = 'block';
+        localStorage.removeItem(VAULT_PASS_KEY);
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('toggleEyeBtn').addEventListener('click', () => {
+      const inp = document.getElementById('vaultPassInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('vaultForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pass = document.getElementById('vaultPassInput').value.trim();
+      const remember = document.getElementById('rememberDeviceChk').checked;
+      if (pass) tryUnlock(pass, remember);
+    });
+
+    // Auto-unlock if user checked "Remember on this device"
+    const savedPass = localStorage.getItem(VAULT_PASS_KEY);
+    if (savedPass) {
+      document.getElementById('vaultPassInput').value = savedPass;
+      tryUnlock(savedPass, true);
+    }
+  </script>
+</body>
+</html>
