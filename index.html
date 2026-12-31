@@ -276,6 +276,7 @@
 
       try {
         const payload = await decryptVault(pass);
+        window.__JEJU_VAULT_PASS__ = pass;
         if (saveToDevice) {
           localStorage.setItem(VAULT_PASS_KEY, pass);
         } else {
